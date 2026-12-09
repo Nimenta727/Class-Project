@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef enum {
+typedef enum Error_Code {
     overflow, underflow, nodexist, emptylist, success
 } Error_Code;
 
