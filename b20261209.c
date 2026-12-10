@@ -2,7 +2,7 @@
 // #include <stdlib.h>
 
 // typedef enum Error_Code {
-//     overflow, underflow, nodexist, emptylist, success
+//     overflow, underflow, nodelist, emptylist, success
 // } Error_Code;
 
 // typedef struct Node {       // 这里最好还是加上一个Node
@@ -55,87 +55,178 @@
 
 
 
+// #include <stdio.h>
+// #include <string.h>
+
+
+// typedef enum Error_Code {
+//     overflow, underflow, success
+// } Error_Code;
+
+// typedef struct Stack {
+//     int entry[10000];
+//     int count;
+// } Stack;
+
+// Error_Code init(Stack *s);
+// Error_Code push(Stack *s, int item);
+// Error_Code pop(Stack*s);
+// Error_Code getMin(Stack *s, int *item);
+
+// int main(void) {
+//     int n, i = 0, temp;
+//     scanf("%d", &n);
+//     getchar();
+
+//     char line[64];
+//     char op[32];
+//     static Stack s1, s2;
+
+//     init(&s1);
+//     init(&s2);
+
+//     while (i < n && fgets(line, sizeof(line), stdin) != NULL) {
+//         sscanf(line, "%s %d", &op, &temp);      // 注意%
+//         if (strcmp(op, "push") == 0) {
+//             push(&s1, temp);
+//             if (s2.count > 0 && s1.count >= 2 && s1.entry[s1.count - 1] <= s2.entry[s2.count - 1]) {
+//                 push(&s2, temp);
+//             } else if (s2.count < 1) {
+//                 push(&s2, temp);
+//             }
+//         } else if (strcmp(op, "pop") == 0) {
+//             if (s1.entry[s1.count - 1] == s2.entry[s2.count - 1]) {
+//                 pop(&s1);
+//                 pop(&s2);
+//             } else {
+//                 pop(&s1);
+//             }
+//         } else if (strcmp(op, "getMin") == 0) {
+//             getMin(&s2, &temp);
+//             printf("%d", temp);
+//         }
+//         i++;
+//     }
+//     return 0;
+// }
+
+// Error_Code init(Stack *s) {
+//     s->count = 0;
+//     return success;
+// }
+
+// Error_Code push(Stack *s, int item) {
+//     if (s->count >= 10000) {
+//         return overflow;
+//     }
+//     s->entry[s->count] = item;
+//     s->count++;
+//     return  success;
+// }
+
+// Error_Code pop(Stack*s) {
+//     if (s->count <= 0) {
+//         return underflow;
+//     }
+//     s->count--;
+//     return success;
+// }
+
+// Error_Code getMin(Stack *s, int *item) {
+//     if (s->count <= 0) {
+//         return underflow;
+//     }
+//     *item = s->entry[s->count - 1];
+//     return success;
+// }
+
+
+
+// #include <stdio.h> 
+// #define MAXSIZE 100 
+
+// typedef enum Error_Code {
+//     emptystack, overflow, underflow, success
+// } Error_Code;
+
+// typedef struct { 
+//     int data[MAXSIZE]; 
+//     int top; 
+// } SeqStack; 
+
+// int main(void) {
+//     // 这种没有标准的输入，主要是先读取他的第一个单词，看需不需要进行下一步的%d的输入
+//     return 0;
+// }
+
+// Error_Code init(SeqStack *s) {
+//     s->top = 0;
+//     return success;
+// }
+
+// Error_Code push(SeqStack *s, int item) {
+//     if (s->top >= MAXSIZE) {
+//         return overflow;
+//     }
+//     s->data[s->top] = item;
+//     s->top++;
+//     return success;
+// }
+
+// Error_Code pop(SeqStack *s, int *item) {
+//     if (s->top <= 0) {
+//         return underflow;
+//     }
+//     *item = s->data[--s->top];
+//     return success;
+// }
+
+// Error_Code GetTop(const SeqStack *s, int *item) {
+//     if (s->top == 0) {
+//         return emptystack;
+//     }
+//     *item = s->data[s->top - 1];
+//     return success;
+// }
+
+// Error_Code PrintStack(SeqStack *s) {
+//     if (s->top == 0) {
+//         return emptystack;
+//     }
+//     for (int i = s->top - 1; i >= 0; i--) {
+//         printf("%d", s->data[i]);
+//     }
+//     return success;
+// }
+
+
+
+
 #include <stdio.h>
 #include <string.h>
 
+#define MAXSIZE 5 
+
+typedef struct { 
+    int data[MAXSIZE]; 
+    int front, rear, count; 
+} CircleQueue; 
 
 typedef enum Error_Code {
     overflow, underflow, success
 } Error_Code;
 
-typedef struct Stack {
-    int entry[10000];
-    int count;
-} Stack;
-
-Error_Code init(Stack *s);
-Error_Code push(Stack *s, int item);
-Error_Code pop(Stack*s);
-Error_Code getMin(Stack *s, int *item);
-
 int main(void) {
-    int n, i = 0, temp;
-    scanf("%d", &n);
-    getchar();
-
-    char line[64];
-    char op[32];
-    static Stack s1, s2;
-
-    init(&s1);
-    init(&s2);
-
-    while (i < n && fgets(line, sizeof(line), stdin) != NULL) {
-        sscanf(line, "%s %d", &op, &temp);      // 注意%
-        if (strcmp(op, "push") == 0) {
-            push(&s1, temp);
-            if (s2.count > 0 && s1.count >= 2 && s1.entry[s1.count - 1] <= s2.entry[s2.count - 1]) {
-                push(&s2, temp);
-            } else if (s2.count < 1) {
-                push(&s2, temp);
-            }
-        } else if (strcmp(op, "pop") == 0) {
-            if (s1.entry[s1.count - 1] == s2.entry[s2.count - 1]) {
-                pop(&s1);
-                pop(&s2);
-            } else {
-                pop(&s1);
-            }
-        } else if (strcmp(op, "getMin") == 0) {
-            getMin(&s2, &temp);
-            printf("%d", temp);
-        }
-        i++;
-    }
+    CircleQueue queue;
     return 0;
 }
 
-Error_Code init(Stack *s) {
-    s->count = 0;
-    return success;
-}
+// InitQueue、EnQueue、DeQueue、GetFront
 
-Error_Code push(Stack *s, int item) {
-    if (s->count >= 10000) {
-        return overflow;
-    }
-    s->entry[s->count] = item;
-    s->count++;
-    return  success;
-}
 
-Error_Code pop(Stack*s) {
-    if (s->count <= 0) {
-        return underflow;
-    }
-    s->count--;
-    return success;
-}
-
-Error_Code getMin(Stack *s, int *item) {
-    if (s->count <= 0) {
-        return underflow;
-    }
-    *item = s->entry[s->count - 1];
+Error_Code InitQueue(CircleQueue *c) {
+    c->rear = MAXSIZE - 1;
+    c->front = 0;
+    c->count = 0;
     return success;
 }
