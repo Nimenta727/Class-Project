@@ -202,31 +202,102 @@
 
 
 
+// #include <stdio.h>
+// #include <string.h>
+
+// #define MAXSIZE 5 
+
+// typedef struct { 
+//     int data[MAXSIZE]; 
+//     int front, rear, count; 
+// } CircleQueue; 
+
+// typedef enum Error_Code {
+//     overflow, underflow, success
+// } Error_Code;
+
+// int main(void) {
+//     CircleQueue queue;
+//     return 0;
+// }
+
+// // InitQueue、EnQueue、DeQueue、GetFront
+
+
+// Error_Code InitQueue(CircleQueue *c) {
+//     c->rear = MAXSIZE - 1;
+//     c->front = 0;
+//     c->count = 0;
+//     return success;
+// }
+
+
+
 #include <stdio.h>
-#include <string.h>
-
-#define MAXSIZE 5 
-
-typedef struct { 
-    int data[MAXSIZE]; 
-    int front, rear, count; 
-} CircleQueue; 
 
 typedef enum Error_Code {
-    overflow, underflow, success
+    overflow, underflow, emptynode, emptylist, success
 } Error_Code;
 
+typedef struct Node {
+    int entry;
+    struct Node *next;
+} Node;
+
+typedef struct Linklist {
+    Node *head;
+} Linklist;
+
 int main(void) {
-    CircleQueue queue;
+    
     return 0;
 }
 
-// InitQueue、EnQueue、DeQueue、GetFront
+Error_Code init_node(Linklist *l, Node *n, int i, Node *add_on) {
+    if (n == NULL) {
+        return emptynode;
+    }
+    l->head = n;
+    n->entry = i;
+    n->next = add_on;
+    return success;
+}
 
+Error_Code init_list(Linklist *l, Node *n) {
+    if (l == NULL || n == NULL) {
+        return emptylist;
+    }
+    l->head = n;
+    return success;
+}
 
-Error_Code InitQueue(CircleQueue *c) {
-    c->rear = MAXSIZE - 1;
-    c->front = 0;
-    c->count = 0;
+Error_Code reverse(Linklist *l) {
+    if (l->head == NULL) {
+        return emptylist;
+    }
+    Node *prev = NULL;
+    Node *cur  = l->head;
+    while (cur != NULL) {
+        Node *temp = cur->next;     // 先记住下一个cur的指针，不然变了就没了
+        cur->next = prev;       // 转换本体next指针
+        // 所以其实这一步不需要做cur->next->next的转换，只需要做cur的next就行了
+        // 就是只做本体
+        prev = cur;
+        cur = temp;
+    }
+    l->head = prev;
+    return success;
+}
+
+Error_Code print(Linklist *l) {
+    Node *n = NULL;
+    if (l == NULL || l->head == NULL) {
+        return emptylist;
+    }
+    n = l->head;
+    while (n != NULL) {
+        printf("%d", n->entry);
+        n = n->next;
+    }
     return success;
 }
