@@ -1,54 +1,139 @@
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// typedef enum Error_Code {
+//     overflow, underflow, nodexist, emptylist, success
+// } Error_Code;
+
+// typedef struct Node {       // 这里最好还是加上一个Node
+//     int number;
+//     struct Node *next;
+// } Node;
+
+// Error_Code init_node(Node *n, int i, Node *add_on);
+// Error_Code serve_node(Node *prev);
+
+// int main(void) {
+//     int n, m;
+//     scanf("%d %d", &n, &m);
+
+//     Node *people = (Node *)malloc(sizeof(Node) * n);
+
+//     // 成环
+//     for (int i = 0; i < n - 1; i++) {
+//         init_node(&people[i], i + 1, &people[i + 1]);
+//     }
+//     people[n - 1].next = &people[0];
+
+//     Node *prev = &people[n - 1];
+//     for (int i = 0; i < n - 1; i++) {
+//         for (int j = 0; j < m - 1; j++) {
+//             prev = prev->next;
+//         }
+//         serve_node(prev);
+//     }
+//     printf("%d", prev->number);
+//     free(people);
+//     return 0;
+// }
+
+// Error_Code init_node(Node *n, int i, Node *add_on) {
+//     n->number = i;
+//     n->next = add_on;
+//     return success;
+// }
+
+// Error_Code serve_node(Node *prev) {
+//     if (prev == NULL || prev->next == NULL) {
+//         return underflow;
+//     }
+//     Node *removed = prev->next;
+//     prev->next = prev->next->next;
+//     removed = NULL;     // 挂空指针
+//     return success;
+// } 
+
+
+
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
+
 
 typedef enum Error_Code {
-    overflow, underflow, nodexist, emptylist, success
+    overflow, underflow, success
 } Error_Code;
 
-typedef struct Node {       // 这里最好还是加上一个Node
-    int number;
-    struct Node *next;
-} Node;
+typedef struct Stack {
+    int entry[10];
+    int count;
+} Stack;
 
-Error_Code init_node(Node *n, int i, Node *add_on);
-Error_Code serve_node(Node *prev);
+Error_Code init(Stack *s);
+Error_Code push(Stack *s, int item);
+Error_Code pop(Stack*s);
+Error_Code getMin(Stack *s, int *item);
 
 int main(void) {
-    int n, m;
-    scanf("%d %d", &n, &m);
+    int n, temp;
+    scanf("%d", &n);
 
-    Node *people = (Node *)malloc(sizeof(Node) * n);
+    char line[64];
+    char op[32];
+    Stack s1, s2;
 
-    // 成环
-    for (int i = 0; i < n - 1; i++) {
-        init_node(&people[i], i + 1, &people[i + 1]);
-    }
-    people[n - 1].next = &people[0];
+    init(&s1);
+    init(&s2);
 
-    Node *prev = &people[n - 1];
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < m - 1; j++) {
-            prev = prev->next;
+    while (fgets(line, sizeof(line), stdin) != NULL) {
+        sscanf(line, "%s %d", &op, &temp);
+        if (strcmp(op, "push") == 0) {
+            push(&s1, temp);
+            if (s1.count >= 2 && s1.entry[s1.count - 1] <= s1.entry[s1.count - 2]) {
+                push(&s2, temp);
+            } else if (s1.count < 2) {
+                push(&s2, temp);
+            }
+        } else if (strcmp(op, "pop") == 0) {
+            if (s1.entry[s1.count - 1] == s2.entry[s2.count - 1]) {
+                pop(&s1);
+                pop(&s2);
+            } else {
+                pop(&s1);
+            }
+        } else if (strcmp(op, "getMin") == 0) {
+            getMin(&s2, &temp);
+            printf("%d", temp);
         }
-        serve_node(prev);
     }
-    printf("%d", prev->number);
-    free(people);
     return 0;
 }
 
-Error_Code init_node(Node *n, int i, Node *add_on) {
-    n->number = i;
-    n->next = add_on;
+Error_Code init(Stack *s) {
+    s->count = 0;
     return success;
 }
 
-Error_Code serve_node(Node *prev) {
-    if (prev == NULL || prev->next == NULL) {
+Error_Code push(Stack *s, int item) {
+    if (s->count >= 10) {
+        return overflow;
+    }
+    s->entry[s->count] = item;
+    s->count++;
+    return  success;
+}
+
+Error_Code pop(Stack*s) {
+    if (s->count <= 0) {
         return underflow;
     }
-    Node *removed = prev->next;
-    prev->next = prev->next->next;
-    removed = NULL;     // 挂空指针
+    s->count--;
     return success;
-} 
+}
+
+Error_Code getMin(Stack *s, int *item) {
+    if (s->count <= 0) {
+        return underflow;
+    }
+    *item = s->entry[s->count - 1];
+    return success;
+}
