@@ -64,7 +64,7 @@ typedef enum Error_Code {
 } Error_Code;
 
 typedef struct Stack {
-    int entry[10];
+    int entry[10000];
     int count;
 } Stack;
 
@@ -74,23 +74,24 @@ Error_Code pop(Stack*s);
 Error_Code getMin(Stack *s, int *item);
 
 int main(void) {
-    int n, temp;
+    int n, i = 0, temp;
     scanf("%d", &n);
+    getchar();
 
     char line[64];
     char op[32];
-    Stack s1, s2;
+    static Stack s1, s2;
 
     init(&s1);
     init(&s2);
 
-    while (fgets(line, sizeof(line), stdin) != NULL) {
-        sscanf(line, "%s %d", &op, &temp);
+    while (i < n && fgets(line, sizeof(line), stdin) != NULL) {
+        sscanf(line, "%s %d", &op, &temp);      // 注意%
         if (strcmp(op, "push") == 0) {
             push(&s1, temp);
-            if (s1.count >= 2 && s1.entry[s1.count - 1] <= s1.entry[s1.count - 2]) {
+            if (s2.count > 0 && s1.count >= 2 && s1.entry[s1.count - 1] <= s2.entry[s2.count - 1]) {
                 push(&s2, temp);
-            } else if (s1.count < 2) {
+            } else if (s2.count < 1) {
                 push(&s2, temp);
             }
         } else if (strcmp(op, "pop") == 0) {
@@ -104,6 +105,7 @@ int main(void) {
             getMin(&s2, &temp);
             printf("%d", temp);
         }
+        i++;
     }
     return 0;
 }
@@ -114,7 +116,7 @@ Error_Code init(Stack *s) {
 }
 
 Error_Code push(Stack *s, int item) {
-    if (s->count >= 10) {
+    if (s->count >= 10000) {
         return overflow;
     }
     s->entry[s->count] = item;
