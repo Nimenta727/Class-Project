@@ -1,3 +1,4 @@
+// 这个是数据结构考试第一题
 // #include <stdio.h>
 // #include <stdlib.h>
 // #include <string.h>
@@ -298,3 +299,99 @@ Error_Code clear(Linklist *l) {
     // 这里置空好像没用，就是函数结束之后指针就会直接被回收
     return success;
 }
+
+
+
+// 这个是数据结构第一次考试第二题
+// #include <stdio.h>
+// #include <string.h>
+
+// #define MAXNUM 3
+
+// typedef enum Error_Code {
+//     overflow, underflow, success
+// } Error_Code;
+
+// typedef struct website {
+//     char name[100];
+//     char address[100];
+// } website;
+
+// typedef struct Stack {
+//     website website [MAXNUM];
+//     int count;
+// } Stack;
+
+// Error_Code init(Stack *s);
+// Error_Code append(Stack *s, char *line);
+// Error_Code serve(Stack *s, char *line);
+// Error_Code top(Stack *s, char *line1, char *line2);
+
+// int main(void) {
+//     static Stack stack;
+//     init (&stack);
+//     char line[200];
+//     while (fgets(line, sizeof(line), stdin) != 0) {
+//         int op;
+//         if (sscanf(line, "%d", &op) != 1) {
+//             continue;
+//         }
+//         if (op == 1) {
+//             if (append(&stack, line) == overflow) {
+//                 printf("FULL\n");
+//             }
+//         } else if (op == 2) {
+//             char line1[100];
+//             if (serve(&stack, line1) == underflow) {
+//                 printf("EMPTY\n");
+//             } else {
+//                 printf("%s\n", line1);
+//             }
+//         } else if (op == 3) {
+//             char line1[100], line2[100];
+//             if (top(&stack, line1, line2) == underflow) {
+//                 printf("EMPTY\n");
+//             } else {
+//                 printf("%s %s\n", line1, line2);
+//             }
+//         } else if (op == 0) {
+//             return 0;
+//         }
+//     }
+//     return 0;
+// }
+
+// Error_Code init(Stack *s) {
+//     s->count = 0;
+//     return success;
+// }
+
+// Error_Code append(Stack *s, char *line) {
+//     if (s->count >= MAXNUM) {
+//         return overflow;
+//     }
+//     int op;
+//     sscanf(line, "%d %s %s", &op, s->website[s->count].name, s->website[s->count].address);
+//     // 这里也是，就是有些东西就已经是指针了，就不用去取地址了
+//     s->count++;
+//     return success;
+// }
+
+// Error_Code serve(Stack *s, char *line) {
+//     if (s->count <= 0) {
+//         return underflow;
+//     }
+//     s->count--;
+//     strcpy(line, s->website[s->count].name);        // 这种就已经是指针了，就是name自己就是指针
+//     return success;
+// }
+
+// Error_Code top(Stack *s,char *line1, char *line2) {
+//     if (s->count <= 0) {
+//         return underflow;
+//     }
+//     int op;
+//     strcpy(line1, s->website[s->count - 1].name);
+//     strcpy(line2, s->website[s->count - 1].address);
+//     return success;
+// }
