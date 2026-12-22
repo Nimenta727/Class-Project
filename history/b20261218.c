@@ -123,6 +123,7 @@ void pop(int *number, int n) {
 */
 
 
+
 /*
 // 题目描述
 // 在一个n×n的棋盘上放置n个皇后，使任意两个皇后都不在同一行、同一列或同一条对角线上。
@@ -232,7 +233,7 @@ int is_safe(const int row, const int col) {
 
 
 
-
+/*
 // 题目描述
 // 给定一个非空整数链表，请使用递归方法求出链表中的最小值。
 
@@ -312,3 +313,182 @@ Error_Code init_node(Linklist *l, int item) {
         return success;
     }
 }
+*/
+
+
+
+/*
+
+// 题目描述
+// 给定一个由 0 和 1 组成的迷宫，其中 0 表示可以通行，1 表示墙壁。起点为左上角，终点为右下角。
+
+// 每次只能向上、下、左、右移动一格。请使用队列搜索从起点到终点的最短路径，并输出所需步数。若无法到达终点，输出 -1。
+
+// 输入格式
+// 第一行输入两个整数m和n，分别表示迷宫的行数和列数。
+
+// 接下来输入m行，每行包含n个整数（0 或 1），表示迷宫。
+
+// 输出格式
+// 输出一个整数，表示从起点到终点的最少移动步数；如果无法到达，输出 -1。
+
+// 这个用队列，就是这个是走第一步，然后把所有可能的下一步全部入列，然后上一步全部出列
+
+#include <stdio.h>
+
+#define MAX_ROW 100
+#define MAX_COL 100
+#define MAX_LEN (MAX_COL * MAX_ROW)
+// 这里要打上括号才行，宏定义
+
+// 这里就是全局变量，全部放进静态区
+static int map[MAX_ROW][MAX_COL];
+static int visited[MAX_ROW][MAX_COL];
+
+typedef struct Node {
+    int row;
+	int col;
+	int step;
+} Node;
+
+typedef struct Queue {
+    Node node[MAX_LEN];      // 这里就不用循环队列了，全部都可以装进去，所以个数就很大，直接10000
+    int rear, front;
+} Queue;
+
+static int bfs(int m, int n);
+static int is_safe(int row, int col, int m, int n);
+
+static Queue queue;		// 大的结构体就直接放进静态区
+
+int main(void) {
+    int m, n;
+    scanf("%d %d", &m, &n);
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &map[i][j]);
+        }
+    }
+    printf("%d", bfs(m, n));
+    return 0;
+}
+
+static int bfs(int m, int n) {
+	// 下面先看起点和终点是不是墙，如果是的话，就直接返回没有路线
+    if (map[0][0] == 1 || map[m - 1][n - 1] == 1) {
+        return -1;
+    }
+	const int dr[4] = {-1, 1, 0, 0};
+	const int dc[4] = {0, 0, -1, 1};
+	queue.front = 0;
+	queue.rear = 0;
+	queue.node[queue.rear++] = (Node){0, 0, 0};
+	visited[0][0] = 1;
+	while (queue.front < queue.rear) {
+		Node cur = queue.node[queue.front++];
+		if (cur.row == m - 1 && cur.col == n - 1) {
+			return cur.step;
+		}
+		
+		for (int i = 0; i < 4; i++) {
+			int nr = cur.row + dr[i];
+			int nc = cur.col + dc[i];
+			if (is_safe(nr, nc, m, n)) {
+				visited[nr][nc] = 1;
+				queue.node[queue.rear++] = (Node){nr, nc, cur.step + 1};
+			}
+		}
+	}
+	return -1;
+}
+
+
+static int is_safe(int row, int col, int m, int n) {
+	if (row >= 0 && row < m && col >= 0 && col < n && map[row][col] == 0 && visited[row][col] != 1) {
+		return 1;
+	}
+	return 0;
+}
+*/
+
+
+
+/*
+// 下面就是用函数递归实现
+
+// 题目描述
+// 给定一个由 0 和 1 组成的迷宫，其中 0 表示可以通行，1 表示墙壁。起点为左上角，终点为右下角。
+// 每次只能向上、下、左、右移动一格。请使用递归方法求解从起点到终点的最短路径，并输出所需步数。若无法到达终点，输出 -1。
+
+#include <stdio.h>
+
+#define MAX_ROW 100
+#define MAX_COL 100
+#define MAX_LEN (MAX_COL * MAX_ROW)
+
+// 全局变量先定义，然后全部放进静态区
+static int map[MAX_ROW][MAX_COL];
+static int visited[MAX_ROW][MAX_COL];
+
+// 数据结构定义
+typedef struct Node {
+	int row;
+	int col;
+	int step;
+} Node;
+
+// typedef struct Queue {
+// 	Node node[MAX_LEN];
+// 	int front, rear;
+// } Queue;
+
+// // 大的数据结构放进静态
+// static Queue queue;
+
+int bfs(int m, int n, Node cur);
+
+int main(void) {
+	int m, n;
+	scanf("%d %d", &m, &n);
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			scanf("%d", &map[i][j]);
+		}
+	}
+	Node first = (Node){0, 0, 0};
+	// 这个必须用节点连接上，不然每一个bfs的参数必然一样，应该就没有递推效果了
+	printf("%d", bfs(m, n, first));
+	return 0;
+}
+
+int bfs(int m, int n, Node cur) {
+	// 直接报废
+	if (map[0][0] == 1 || map[m - 1][n - 1] == 1) {
+		return -1;
+	}
+	// 方向弄出来
+	const int dr[4] = {1, -1, 0, 0};
+	const int dc[4] = {0, 0, 1, -1};
+	// 先挂一个已经检查过了
+	visited[cur.row][cur.col] = 1;
+	// 判断
+	if (cur.row == m - 1 && cur.col == n - 1) {
+		return cur.step;
+	}
+	for (int i = 0; i < 4; i++) {
+		Node next = (Node){cur.row + dr[i], cur.col + dc[i], cur.step + 1};
+		if (next.row >= 0 && next.row < m && next.col >= 0 && next.col < n && map[next.row][next.col] != 1 && visited[next.row][next.col] != 1) {
+			int result = bfs(m, n, next);
+			if (result == -1) {
+				continue;
+			} else {
+				return result;
+			}
+		}
+	}
+	visited[cur.row][cur.col] = 0;
+	return -1;
+}
+
+// 好像写成dfs了
+*/
