@@ -599,3 +599,107 @@ static int bfs(int m, int n) {
 }
 
 */
+
+
+/*
+// 题目描述
+// 在一个n×n的棋盘上放置n个皇后，使任意两个皇后都不在同一行、同一列或同一条对角线上。
+
+// 请使用递归回溯方法求出一种合法的摆放方案，并以二维数组的形式输出，其中 1 表示皇后，0 表示空位置。当n=8时，即为八皇后问题。
+
+// 为保证输出结果唯一，必须按照以下顺序搜索：
+
+// 从第一行开始，逐行放置皇后。
+// 每行按从左到右的顺序尝试各列。
+// 当前位置合法时，递归处理下一行；无法继续时，回溯尝试下一个位置。
+// 找到第一个完整的合法方案后立即输出，停止搜索。 如果无解，输出 NO。
+
+// 输入格式
+// 输入一个整数n，表示棋盘的行数、列数及皇后数量。
+
+// 数据范围：1≤n≤8。
+
+// 输出格式
+// 若有解，输出n行，每行包含n个整数，整数之间用一个空格分隔。1 表示皇后，0 表示空位置。
+// 若无解，输出 NO。
+
+
+
+#include <stdio.h>
+
+#define MAXROW 8
+#define MAXCOL 8
+
+static int map[MAXROW][MAXCOL];
+
+static int set_queen(int row, int n);
+// 注意函数一定要声明
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            map[i][j] = 0;
+            // 初始化，就是全部放进0，表示空棋盘
+        }
+    }
+    if (set_queen(0, n)) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                printf("%d ", map[i][j]);
+                // 这里一定要注意，就是输入输出可能有结构，就是比如说换行，还有空格，都要注意
+            }
+            putchar('\n');
+        } 
+    } else {
+        printf("NO");
+    }
+    return 0;
+}
+
+// 放在前面是不是就不用再main前面进行声明了
+static int is_safe(const int row, const int col, const int n) {
+    // 不用行检查，因为我们就是用行来做的，就是每一行都只会有一次机会
+    // 这个是列检查，只检查前面的
+    for (int i = 0; i < row; i++) {
+        if (map[i][col] == 1) {     // 用1标记皇后的位置
+            return 0;
+        }
+    }
+    // 然后就是左上
+    for (int i = row - 1, j = col - 1; i >= 0 && j >= 0 && i < n && j < n; i--, j--) {      // 竟然可以同时做两个变量，但是注意只用一个int
+        // 上面用for配合i和j中转就不用改动row了，方便后续
+        if (map[i][j] == 1) {
+            return 0;
+        }
+    }
+    // 右上
+    for (int i = row - 1, j = col + 1; i >= 0 && j >= 0 && i < n && j < n; i--, j++) {
+        // 上面的这些条件不同，还是要看方向，就是左上还是右上
+        if (map[i][j] == 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+// 通过行数来进行
+static int set_queen(int row, int n) {
+    if (row == n) {     // 这里到n的时候就已经结束了，是从0开始的！！！
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        if (is_safe(row, i, n)) {
+            map[row][i] = 1;
+            if (set_queen(row + 1, n)) {
+                return 1;
+            }
+        }
+        map[row][i] = 0;
+    }
+    return 0;
+}
+
+
+*/
